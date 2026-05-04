@@ -45,10 +45,6 @@ Home Care is a comprehensive web-based platform designed to bridge the gap betwe
 - `/services`: Detailed pages for individual service categories.
 - `/sql`: Database schema and migration files.
 
-## Project Maintenance
-
-The code has been refactored for modularity and professional standards. Ensure that all new modules use the established `includes` pattern to maintain consistency across the platform.
-
 ## License
 
 This project is open-source. Please check the local guidelines for usage and distribution.
