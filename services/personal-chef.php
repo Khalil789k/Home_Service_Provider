@@ -1,0 +1,78 @@
+<?php session_start(); $base_path = "../"; ?>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Chef or Catering</title>
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    
+  </head>
+  <body>
+    <?php include "../includes/header.php"; ?>
+    <section class="service-info" style="background: url(../assets/images/personal-chef.jpg) no-repeat center center / cover;">
+        <div class="overlay">
+            <h1 id="service-title">PERSONAL CHEF OR CATERING</h1>
+            <p>Home : <span class="yellow-text">Services > Personal Chef or Catering</span></p>
+        </div>
+    </section>
+    <section class="service-section">
+        <div class="service-section-image-container" style="background: url(../assets/images/personal-chef.jpg) no-repeat center center / cover;">
+        </div>
+        <div class="service-section-text">
+            <p><span class="service-section-text-bold">Personal Chef or Catering : </span>On-demand chef services for parties or daily meals.</p>
+        </div>
+    </section>
+    <section class="form-section">
+        <div class="form-container">
+            <form action="../logic/book_service.php" method="POST" onsubmit="return checkLogin()">
+                <input type="hidden" name="service_name" id="service_name">
+
+                <input type="text" name="full_name" placeholder="Full Name" required>
+                <input type="email" name="email" placeholder="Email" required>
+
+                <select name="service_provider" id="service_provider" required>
+                    <option value="" disabled selected>Loading providers...</option>
+                </select>
+
+                <input type="date" name="date" required>
+                <input type="text" name="address" placeholder="Address" required>
+                <textarea name="additional_info" placeholder="Additional Info" rows="4"></textarea>
+
+                <p>Payment Method: <strong>Cash on Delivery</strong></p>
+
+                <button type="submit">BOOK NOW</button>
+            </form>
+        </div>
+    </section>
+    <?php include "../includes/footer.php"; ?>
+    
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            let serviceName = document.getElementById("service-title").innerText.trim();
+            document.getElementById("service_name").value = serviceName;
+
+            fetch(`../logic/get_providers.php?service_name=${encodeURIComponent(serviceName)}`)
+                .then(response => response.json())
+                .then(data => {
+                    let providerDropdown = document.getElementById("service_provider");
+                    providerDropdown.innerHTML = '<option value="" disabled selected>Select Provider</option>';
+                    data.forEach(provider => {
+                        providerDropdown.innerHTML += `<option value="${provider.id}">${provider.full_name}</option>`;
+                    });
+                });
+        });
+
+        function checkLogin() {
+            if (!sessionStorage.getItem("loggedIn")) {
+                alert("Please log in to book a service.");
+                window.location.href = "../auth/login.php";
+                return false;
+            }
+            return true;
+        }
+    </script>
+
+</body>
+</html>

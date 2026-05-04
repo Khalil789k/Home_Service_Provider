@@ -1,0 +1,9 @@
+# PHP and Web Projects gitignore
+/assets/uploads/*
+!/assets/uploads/.gitkeep
+.DS_Store
+Thumbs.db
+config.php
+node_modules/
+.env
+*.log
